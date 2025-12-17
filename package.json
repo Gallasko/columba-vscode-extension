@@ -1,0 +1,46 @@
+{
+    "name": "columba-language",
+    "displayName": "Columba Language Support",
+    "description": "Language support for Columba scripting language (.pg files)",
+    "version": "0.1.0",
+    "publisher": "Pigeon Codeur",
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "languages": [
+            {
+                "id": "columba",
+                "aliases": [
+                    "Columba",
+                    "columba"
+                ],
+                "extensions": [
+                    ".pg"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "columba",
+                "scopeName": "source.columba",
+                "path": "./syntaxes/columba.tmLanguage.json"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/node": "^16.x",
+        "@types/vscode": "^1.60.0",
+        "typescript": "^4.9.0"
+    }
+}

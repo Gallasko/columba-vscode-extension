@@ -1,0 +1,188 @@
+{
+    "name": "Columba",
+    "scopeName": "source.columba",
+    "fileTypes": ["pg"],
+    "patterns": [
+        { "include": "#comments" },
+        { "include": "#keywords" },
+        { "include": "#strings" },
+        { "include": "#numbers" },
+        { "include": "#operators" },
+        { "include": "#functions" },
+        { "include": "#variables" },
+        { "include": "#constants" }
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.line.double-slash.columba",
+                    "match": "//.*$"
+                },
+                {
+                    "name": "comment.block.columba",
+                    "begin": "/\\*",
+                    "end": "\\*/"
+                }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.columba",
+                    "match": "\\b(if|else|for|while|return|break|continue)\\b"
+                },
+                {
+                    "name": "keyword.other.import.columba",
+                    "match": "\\b(import|from|as)\\b"
+                },
+                {
+                    "name": "storage.type.columba",
+                    "match": "\\b(var|fun|class)\\b"
+                },
+                {
+                    "name": "keyword.operator.logical.word.columba",
+                    "match": "\\b(and|or|not)\\b"
+                },
+                {
+                    "name": "variable.language.this.columba",
+                    "match": "\\bthis\\b"
+                }
+            ]
+        },
+        "constants": {
+            "patterns": [
+                {
+                    "name": "constant.language.boolean.columba",
+                    "match": "\\b(true|false)\\b"
+                },
+                {
+                    "name": "constant.language.null.columba",
+                    "match": "\\b(null|nil)\\b"
+                },
+                {
+                    "name": "constant.language.math.columba",
+                    "match": "\\b(PI)\\b"
+                }
+            ]
+        },
+        "strings": {
+            "patterns": [
+                {
+                    "name": "string.quoted.double.columba",
+                    "begin": "\"",
+                    "end": "\"",
+                    "beginCaptures": {
+                        "0": { "name": "punctuation.definition.string.begin.columba" }
+                    },
+                    "endCaptures": {
+                        "0": { "name": "punctuation.definition.string.end.columba" }
+                    },
+                    "patterns": [
+                        {
+                            "name": "constant.character.escape.columba",
+                            "match": "\\\\([\"\\\\/bfnrt]|u[0-9a-fA-F]{4})"
+                        }
+                    ]
+                },
+                {
+                    "name": "string.quoted.single.columba",
+                    "begin": "'",
+                    "end": "'",
+                    "beginCaptures": {
+                        "0": { "name": "punctuation.definition.string.begin.columba" }
+                    },
+                    "endCaptures": {
+                        "0": { "name": "punctuation.definition.string.end.columba" }
+                    },
+                    "patterns": [
+                        {
+                            "name": "constant.character.escape.columba",
+                            "match": "\\\\(['\\\\/bfnrt]|u[0-9a-fA-F]{4})"
+                        }
+                    ]
+                }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.float.columba",
+                    "match": "\\b\\d+\\.\\d+([eE][+-]?\\d+)?\\b"
+                },
+                {
+                    "name": "constant.numeric.integer.columba",
+                    "match": "\\b\\d+\\b"
+                }
+            ]
+        },
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.arithmetic.columba",
+                    "match": "(\\+\\+|--|\\+|\\-|\\*|\\/|%)"
+                },
+                {
+                    "name": "keyword.operator.comparison.columba",
+                    "match": "(==|!=|<=|>=|<|>)"
+                },
+                {
+                    "name": "keyword.operator.assignment.columba",
+                    "match": "(\\+=|\\-=|\\*=|\\/=|%=|=)"
+                },
+                {
+                    "name": "keyword.operator.logical.columba",
+                    "match": "(&&|\\|\\||!)"
+                },
+                {
+                    "name": "keyword.operator.bitwise.columba",
+                    "match": "(<<|>>|&|\\|)"
+                }
+            ]
+        },
+        "functions": {
+            "patterns": [
+                {
+                    "name": "support.function.builtin.io.columba",
+                    "match": "\\b(print|logInfo|log|__dprint)\\b"
+                },
+                {
+                    "name": "support.function.builtin.ecs.columba",
+                    "match": "\\b(getEntity|createTexture|attachComp|sendEvent)\\b"
+                },
+                {
+                    "name": "support.function.builtin.math.columba",
+                    "match": "\\b(sin|cos|tan|asin|acos|atan|sqrt|abs|floor|ceil|round|min|max|pow)\\b"
+                },
+                {
+                    "name": "support.function.builtin.string.columba",
+                    "match": "\\b(toString|toInt|toFloat)\\b"
+                },
+                {
+                    "name": "support.function.builtin.random.columba",
+                    "match": "\\b(random|seed)\\b"
+                },
+                {
+                    "name": "entity.name.function.columba",
+                    "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()"
+                }
+            ]
+        },
+        "variables": {
+            "patterns": [
+                {
+                    "name": "variable.language.special.columba",
+                    "match": "\\b(sysData|event|deltaTime)\\b"
+                },
+                {
+                    "name": "variable.other.property.columba",
+                    "match": "(?<=\\.)[a-zA-Z_][a-zA-Z0-9_]*\\b"
+                },
+                {
+                    "name": "variable.other.columba",
+                    "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+                }
+            ]
+        }
+    }
+}
